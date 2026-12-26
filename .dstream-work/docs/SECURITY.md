@@ -20,7 +20,7 @@ headers. Opt-out cannot erase third-party copies. See
 
 Run `npm run security:audit`, typechecking, tests and lint before building. The audit gate fails closed on registry/report errors, unreviewed web high/critical advisories and any workspace critical advisory. It is not a penetration test or proof of correct payment authorization.
 
-The sole time-limited web high-advisory disposition is GHSA-3gc7-fjrx-p6mg, expiring November 14, 2026. The Solana SDK is imported only inside the client-only Phantom send function after a browser/provider check. `bigint-buffer` maps its Node entry to a separate browser implementation with no native addon. The web server settlement adapters do not import either Solana SDK. The gate rejects SDK imports in API/settlement-server directories and checks the client boundary. Review or remove the exception before expiry; adding a server-side SDK consumer invalidates it. Moderate and development-only high findings are not hidden by the gate. Native release QA remains separate from deploying the website.
+The former GHSA-3gc7-fjrx-p6mg exception expired November 14, 2026 and has been removed, not extended. The Phantom token path uses Solana's maintained `@solana-program/token` codecs through a narrow adapter to its existing transaction API; `@solana/spl-token` and its vulnerable `bigint-buffer` dependency are no longer required. Wallet SDKs remain client-only, and the gate rejects their imports in API/settlement-server directories. No web high or critical finding is exempted. Moderate and development-only high findings remain visible. Native release QA remains separate from deploying the website.
 
 ## Media Authorization
 
