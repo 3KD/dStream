@@ -332,7 +332,7 @@ async function sendPhantomSolPayment(method: StreamPaymentMethod): Promise<Nativ
         })
       );
     } else {
-      const spl = await import("@solana/spl-token");
+      const spl = await import("./solanaTokenInstructions");
       const token = SOLANA_TOKEN_META[method.asset];
       if (cluster !== "mainnet-beta") return { ok: false, error: `${method.asset.toUpperCase()} mint is configured for Solana mainnet only.` };
       const amountUnits = parseAmountToUnits(amountRaw, token.decimals);
